@@ -27,10 +27,7 @@ func (a *Adjudicator) Adjudicate(ctx context.Context, item *domain.RightsCase, r
 
 	var matched []*domain.Rule
 	for _, rule := range rules {
-		if !rule.IsActiveAt(item.RegisteredAt) {
-			continue
-		}
-		if rule.Matches(item) {
+		if rule.IsPrimaryMatch(item, item.RegisteredAt) {
 			matched = append(matched, rule)
 		}
 	}

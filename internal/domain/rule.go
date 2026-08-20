@@ -74,6 +74,13 @@ func (r *Rule) Matches(item *RightsCase) bool {
 	return matched
 }
 
+func (r *Rule) IsPrimaryMatch(item *RightsCase, at time.Time) bool {
+	if !r.IsActiveAt(at) {
+		return false
+	}
+	return r.Matches(item)
+}
+
 func (r *Rule) Validate() error {
 	if r.Name == "" {
 		return ValidationError{Field: "name", Message: "must not be empty"}
