@@ -75,7 +75,13 @@ func (r *Rule) Matches(item *RightsCase) bool {
 }
 
 func (r *Rule) IsPrimaryMatch(item *RightsCase, at time.Time) bool {
+	if r == nil || item == nil {
+		return false
+	}
 	if !r.IsActiveAt(at) {
+		return false
+	}
+	if r.IsDefault {
 		return false
 	}
 	return r.Matches(item)
